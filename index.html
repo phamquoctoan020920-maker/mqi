@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luvmqi - Bảng giá dịch vụ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{--primary:#00aaff;--primary-dark:#0088cc;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#f5f5f5;text-align:center;overflow-x:hidden}
+    h1{
+      color:#00aaff;margin:20px 0 6px;
+      text-shadow:0 0 12px #00aaff,0 0 24px #00aaff,0 0 36px #00aaff;
+      animation:neonPulse 2.5s infinite;
+    }
+    @keyframes neonPulse{
+      0%,100%{text-shadow:0 0 12px #00aaff,0 0 24px #00aaff,0 0 36px #00aaff;color:#00ccff}
+      50%{text-shadow:0 0 4px #0088cc,0 0 10px #0088cc,0 0 20px #00aaff;color:#0088cc}
+    }
+    p.subtitle{color:#ccc;margin:0 0 14px}
+    .card{position:relative;z-index:2;max-width:720px;margin:20px auto;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);padding:20px 18px;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.6);color:#fff}
+    table{width:100%;border-collapse:collapse;margin-top:8px;overflow:hidden;border-radius:12px}
+    th,td{padding:14px;text-align:left}
+    th{background:var(--primary);color:#fff}
+    tr:nth-child(even){background:rgba(255,255,255,.05)}
+    tr:hover td{background:rgba(255,255,255,.1)}
+    .buy-btn{
+      padding:8px 12px;border:0;border-radius:10px;color:#fff;cursor:pointer;
+      background:var(--primary);transition:.2s;display:inline-flex;align-items:center;gap:6px;
+      box-shadow:0 0 8px #00aaff,0 0 16px #00aaff;
+      animation:neonBtn 2.5s infinite;
+    }
+    .buy-btn:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 0 12px #00ccff,0 0 24px #00ccff}
+    @keyframes neonBtn{
+      0%,100%{box-shadow:0 0 8px #00aaff,0 0 16px #00aaff}
+      50%{box-shadow:0 0 3px #0088cc,0 0 6px #00aaff}
+    }
+    .zalo-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border-radius:12px;background:#0068ff;color:#fff;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.4);position:relative;z-index:2}
+    .zalo-btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999}
+    .modal-content{width:min(92%,460px);background:#111;margin:6% auto;padding:18px;border-radius:16px;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.65);animation:fadeIn .25s ease;color:#fff}
+    @keyframes fadeIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .close{cursor:pointer;font-size:22px;color:#ccc}
+    .qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 10px}
+    .qr img{width:160px;height:auto;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+    .info-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);padding:12px;border-radius:12px;margin-top:8px}
+    .row{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+    .row b{color:#fff}
+    .copy-btn{margin-left:8px;padding:6px 10px;border:0;border-radius:8px;background:#2ecc71;color:#fff;cursor:pointer}
+    .copy-btn:hover{filter:brightness(.95)}
+    .pay-btn{
+      margin-top:12px;width:100%;padding:10px 14px;border:0;border-radius:12px;
+      background:var(--primary);color:#fff;font-weight:600;cursor:pointer;
+      box-shadow:0 0 8px #00aaff,0 0 16px #00aaff;animation:neonBtn 2.5s infinite;
+    }
+    .pay-btn:hover{background:var(--primary-dark);box-shadow:0 0 12px #00ccff,0 0 24px #00ccff}
+    input,.muted{width:100%;padding:10px;border-radius:10px;border:1px solid #555;background:#222;color:#fff;outline:0}
+    .muted{background:#222;color:#ddd}
+    small.hint{color:#aaa}
+    #stars{position:fixed;inset:0;z-index:0;background:black}
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <h1>Luvmqi</h1>
+  <p class="subtitle">Cung cấp tài khoản & phần mềm bản quyền giá rẻ, uy tín</p>
+
+  <div class="card">
+    <h2 style="margin:0 0 6px">Bảng giá dịch vụ</h2>
+    <table>
+      <tr><th>Dịch vụ</th><th>Giá</th><th></th></tr>
+      <tr><td><i class="fa-solid fa-robot"></i> ChatGPT Plus</td><td>40.000 VNĐ / tháng</td><td><button class="buy-btn" onclick="openModal('ChatGPT Plus')"><i class="fa-solid fa-cart-shopping"></i> Mua</button></td></tr>
+      <tr><td><i class="fa-brands fa-youtube"></i> YouTube Premium</td><td>40.000 VNĐ / tháng</td><td><button class="buy-btn" onclick="openModal('YouTube Premium')"><i class="fa-solid fa-cart-shopping"></i> Mua</button></td></tr>
+      <tr><td><i class="fa-solid fa-paintbrush"></i> Canva Pro</td><td>50.000 VNĐ / tháng</td><td><button class="buy-btn" onclick="openModal('Canva Pro')"><i class="fa-solid fa-cart-shopping"></i> Mua</button></td></tr>
+      <tr><td><i class="fa-solid fa-scissors"></i> Capcut Pro</td><td>40.000 VNĐ / tháng</td><td><button class="buy-btn" onclick="openModal('Capcut Pro')"><i class="fa-solid fa-cart-shopping"></i> Mua</button></td></tr>
+      <tr><td><i class="fa-brands fa-windows"></i> Key Windows Pro</td><td>125.000 VNĐ / vĩnh viễn</td><td><button class="buy-btn" onclick="openModal('Key Windows Pro')"><i class="fa-solid fa-cart-shopping"></i> Mua</button></td></tr>
+    </table>
+
+    <a class="zalo-btn" target="_blank" href="https://zalo.me/0344413226"><i class="fa-solid fa-comments"></i> Hỗ trợ Zalo 0344413226</a>
+  </div>
+
+  <!-- Modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="serviceName"></h3>
+        <span class="close" onclick="closeModal()">&times;</span>
+      </div>
+
+      <div class="qr">
+        <p style="margin:0;color:#fff;font-weight:700">Vui lòng quét mã QR để thanh toán</p>
+        <img src="5798d6f9-3ba2-4b13-a58a-42b1f9f519fe.jpg" alt="QR Vietcombank">
+        <small class="hint">Ngân hàng: Vietcombank • Chủ TK: VU VAN LOI • STK: <b>1040411326</b></small>
+      </div>
+
+      <div class="info-box">
+        <div class="row"><b><i class="fa-solid fa-receipt"></i> Số tiền</b><span id="amountText">—</span></div>
+        <div class="row" style="align-items:center">
+          <div>
+            <b><i class="fa-solid fa-file-lines"></i> Nội dung CK</b><br><small class="hint">Vui lòng ghi đúng nội dung này khi chuyển khoản</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span id="transferNote" class="muted" style="padding:8px 10px"></span>
+            <button class="copy-btn" onclick="copyText('transferNote')"><i class="fa-regular fa-copy"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label for="customerEmail"><b><i class="fa-solid fa-envelope"></i> Gmail nhận tài khoản</b></label>
+        <input id="customerEmail" type="email" placeholder="ví dụ: ten@gmail.com" autocomplete="email" required>
+      </div>
+
+      <button class="pay-btn" onclick="confirmPayment()"><i class="fa-solid fa-check-circle"></i> Tôi đã thanh toán</button>
+      <small class="hint">* Sau khi bạn xác nhận đã thanh toán và nhập Gmail, shop sẽ gửi tài khoản qua email.</small>
+    </div>
+  </div>
+
+<script>
+  // Hiệu ứng sao
+  const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");
+  let stars=[];
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+  window.onresize=resize;resize();
+  for(let i=0;i<150;i++){stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5,dx:(Math.random()-0.5)*0.3,dy:(Math.random()-0.5)*0.3})}
+  function animate(){
+    ctx.fillStyle="black";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(s=>{
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+      s.x+=s.dx;s.y+=s.dy;
+      if(s.x<0||s.x>canvas.width)s.dx*=-1;
+      if(s.y<0||s.y>canvas.height)s.dy*=-1;
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Thanh toán
+  const webhookURL = "https://discordapp.com/api/webhooks/1414125657151242381/UU3FupITcE3n1bu5Ib6BJfsUy6EOc5IcoWlpdeffutZXspEJ8rXoi07LhDgx5e72WSTF";
+  const PRICES = {"ChatGPT Plus":40000,"YouTube Premium":40000,"Canva Pro":50000,"Capcut Pro":40000,"Key Windows Pro":125000};
+  let currentService="",currentNote="";
+  function openModal(service){
+    currentService=service;
+    document.getElementById("serviceName").innerText=service;
+    document.getElementById("amountText").innerText=(PRICES[service]||0).toLocaleString("vi-VN")+" VNĐ";
+    currentNote=`LUVMQI-${service.replaceAll(" ","")}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+    document.getElementById("transferNote").innerText=currentNote;
+    document.getElementById("customerEmail").value="";
+    document.getElementById("paymentModal").style.display="block";
+  }
+  function closeModal(){document.getElementById("paymentModal").style.display="none"}
+  function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>alert("Đã copy!"))}
+  function validateGmail(e){return /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(e)}
+  async function confirmPayment(){
+    const email=document.getElementById("customerEmail").value.trim();
+    if(!validateGmail(email)){alert("❌ Vui lòng nhập Gmail hợp lệ");return;}
+    const amount=(PRICES[currentService]||0).toLocaleString("vi-VN")+"đ";
+    const message=`✅ KHÁCH XÁC NHẬN ĐÃ THANH TOÁN\n• Dịch vụ: ${currentService}\n• Số tiền: ${amount}\n• Gmail: ${email}\n• Nội dung CK: ${currentNote}\n• Trạng thái: Khách đã chuyển khoản`;
+    try{await fetch(webhookURL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:message})});
+      alert("🎉 Thông tin đã được gửi. Shop sẽ gửi tài khoản vào Gmail của bạn.");closeModal();}
+    catch(e){alert("⚠️ Không gửi được thông báo, vui lòng thử lại hoặc liên hệ Zalo.");}
+  }
+  window.addEventListener("click",e=>{if(e.target==document.getElementById("paymentModal"))closeModal()})
+</script>
+</body>
+</html>
